@@ -1,0 +1,168 @@
+{
+  "identity": {
+    "name": "Budiman Wijaya",
+    "role": "Backend engineer",
+    "location": "Jakarta",
+    "email": "budimanwijaya387@gmail.com",
+    "links": {
+      "github": "https://github.com/YOUR_HANDLE",
+      "linkedin": "https://linkedin.com/in/YOUR_HANDLE",
+      "resume": "/resume.pdf"
+    }
+  },
+
+  "home": {
+    "hero": {
+      "headline": "I keep the hard parts boring.",
+      "headlineAccentWord": "hard parts",
+      "sub": "Services in Go and PHP, containerized and behind one gateway. I design the systems, tune the queries, and build the front ends that explain them.",
+      "primaryCta": { "label": "Trace a request →", "href": "/about" },
+      "secondaryCta": { "label": "Selected work", "href": "#work" },
+      "canvasCaption": "live system · walk through it ↗",
+      "proof": [
+        { "v": "6 yrs", "k": "in production" },
+        { "v": "Go · PHP", "k": "primary" },
+        { "v": "9", "k": "services owned" }
+      ]
+    },
+
+    "work": {
+      "heading": "Selected work",
+      "note": "problem · role · impact",
+      "items": [
+        {
+          "num": "01", "kind": "platform", "tint": "COOL",
+          "title": "Order pipeline rebuild",
+          "body": "Split a PHP monolith's checkout path into Go services behind one gateway, with RabbitMQ absorbing every downstream side effect. Zero-downtime cutover over six weeks.",
+          "metrics": [
+            { "k": "p99 latency", "v": "820ms → 140ms" },
+            { "k": "peak throughput", "v": "4.2k req/s" }
+          ],
+          "tags": ["Go", "PHP", "RabbitMQ", "Postgres"]
+        },
+        {
+          "num": "02", "kind": "performance", "tint": "WARM",
+          "title": "Query plan surgery",
+          "body": "Traced a nightly reporting job that locked the primary. Rewrote the access pattern, added covering indexes, moved the read path to a replica with Redis in front.",
+          "metrics": [
+            { "k": "job runtime", "v": "51m → 3m" },
+            { "k": "db CPU at peak", "v": "-64%" }
+          ],
+          "tags": ["Postgres", "Redis", "Go"]
+        },
+        {
+          "num": "03", "kind": "developer platform", "tint": "DOCK",
+          "title": "One-command environments",
+          "body": "Containerized nine services into a single Compose stack with seeded fixtures, so a new engineer goes from clone to running system before their first standup.",
+          "metrics": [
+            { "k": "onboarding", "v": "2 days → 25 min" },
+            { "k": "services", "v": "9 containerized" }
+          ],
+          "tags": ["Docker", "Compose", "CI"]
+        }
+      ]
+    },
+
+    "stack": {
+      "heading": "Stack, honestly rated",
+      "body": "What I reach for daily, what I'm strong in, and what I've shipped with but wouldn't call myself an expert in.",
+      "link": { "label": "see it running ↗", "href": "/about" },
+      "tiers": [
+        { "label": "daily", "tint": "COOL", "items": ["Go", "PHP", "Postgres", "Docker", "RabbitMQ", "Redis"] },
+        { "label": "strong", "tint": "DOCK", "items": ["Java / Spring Boot", "REST & gRPC", "React", "Next.js", "CI/CD"] },
+        { "label": "shipped with", "tint": "PALE", "items": ["TypeScript", "Kubernetes", "Terraform", "Elasticsearch"] }
+      ]
+    },
+
+    "path": {
+      "heading": "Path",
+      "items": [
+        { "when": "2023 — now", "tint": "COOL", "title": "Backend Engineer", "org": "current", "body": "Own the order and billing domains end to end: service design, database performance, and the container platform the team develops against." },
+        { "when": "2021 — 2023", "tint": "COOL", "title": "Software Engineer", "org": "previous", "body": "Moved from PHP feature work into Go services, and took over the queueing layer that everything asynchronous runs through." },
+        { "when": "2019 — 2021", "tint": "WARM", "title": "Full-stack Developer", "org": "earlier", "body": "Java / Spring Boot on the back, React on the front — where the habit of building the UI that explains the system started." },
+        { "when": "ongoing", "tint": "PALE", "title": "Front-of-back-end", "org": "side work", "body": "Interactive, WebGL-driven explanations of backend architecture. This site is one of them." }
+      ]
+    },
+
+    "contact": {
+      "kicker": "contact",
+      "heading": "Got a system that's outgrown itself?"
+    }
+  },
+
+  "about": {
+    "wordmark": "about.me( )",
+    "backLink": { "label": "← home", "href": "/" },
+    "statusPrefix": "GET /request",
+    "scrollHint": "scroll to trace",
+    "stages": [
+      { "kicker": "about me", "title": "I build backends.", "body": "The clearest way to show what I do is to watch a request move through a system I'd design and run. Scroll to follow one — from the client all the way down to state.", "align": "center" },
+      { "kicker": "the edge", "title": "CDN & load balancer.", "body": "TLS terminates, the CDN serves what it can, and the balancer picks a healthy upstream. Nothing dynamic has run yet.", "align": "flex-end" },
+      { "kicker": "the gateway", "title": "One door in.", "body": "Authentication, rate limits and routing happen at the gateway before a single service is touched.", "align": "flex-start" },
+      { "kicker": "the services", "title": "Go and PHP, doing the work.", "body": "Orders, billing, auth, search — the tier you live in. Stateless, horizontally scaled, boringly reliable.", "align": "center" },
+      { "kicker": "state", "title": "Where truth lives.", "body": "Postgres for records, Redis for speed, RabbitMQ for everything that happens next.", "align": "flex-start" },
+      { "kicker": "the engineer", "title": "Backend by trade.", "body": "Go · PHP · Java / Spring Boot · React / Next · Docker. I design the systems these diagrams describe — containerize them, and build the pages that explain them.", "align": "center" }
+    ],
+    "nodes": [
+      { "id": "client",  "label": "Client",            "tech": "browser",              "pos": [7, 0, 0],         "color": "MID",  "stage": 0, "shape": "client" },
+      { "id": "cdn",     "label": "CDN",               "tech": "edge cache",           "pos": [4, 1.3, 0.4],     "color": "MID",  "stage": 1, "shape": "cdn" },
+      { "id": "lb",      "label": "Load Balancer",     "tech": "nginx",                "pos": [4, -1.3, -0.4],   "color": "MID",  "stage": 1, "shape": "lb" },
+      { "id": "gw",      "label": "API Gateway",       "tech": "routing · rate-limit", "pos": [1.3, 0, 0],       "color": "COOL", "stage": 2, "shape": "gate" },
+      { "id": "auth",    "label": "Auth",              "tech": "Go · Docker",          "pos": [-1.8, 2.0, 0.5],  "color": "COOL", "stage": 3, "shape": "stack" },
+      { "id": "orders",  "label": "Orders",            "tech": "Go · Docker",          "pos": [-1.8, 0.75, -0.7],"color": "COOL", "stage": 3, "shape": "stack" },
+      { "id": "billing", "label": "Billing",           "tech": "PHP · Docker",         "pos": [-1.8, -0.5, 0.7], "color": "WARM", "stage": 3, "shape": "stack" },
+      { "id": "search",  "label": "Search",            "tech": "Go · Docker",          "pos": [-1.8, -1.75, -0.4],"color": "COOL","stage": 3, "shape": "stack" },
+      { "id": "docker",  "label": "Container Runtime", "tech": "Docker · Compose",     "pos": [-1.8, -3.35, 0.1],"color": "DOCK", "stage": 3, "shape": "stack" },
+      { "id": "pg",      "label": "Postgres",          "tech": "records",              "pos": [-5, 1.8, 0.4],    "color": "PALE", "stage": 4, "shape": "drum" },
+      { "id": "redis",   "label": "Redis",             "tech": "cache",                "pos": [-5, 0.4, -0.5],   "color": "PALE", "stage": 4, "shape": "drum" },
+      { "id": "rmq",     "label": "RabbitMQ",          "tech": "queue",                "pos": [-5, -1.0, 0.5],   "color": "PALE", "stage": 4, "shape": "drum" },
+      { "id": "s3",      "label": "Object Store",      "tech": "S3",                   "pos": [-5, -2.3, -0.3],  "color": "PALE", "stage": 4, "shape": "drum" }
+    ],
+    "requestEdges": [
+      ["client","cdn"], ["client","lb"], ["cdn","gw"], ["lb","gw"],
+      ["gw","auth"], ["gw","orders"], ["gw","billing"], ["gw","search"],
+      ["orders","pg"], ["orders","redis"], ["orders","rmq"],
+      ["billing","pg"], ["billing","s3"], ["auth","redis"],
+      ["search","rmq"], ["search","pg"]
+    ],
+    "platformEdges": [["docker","auth"], ["docker","orders"], ["docker","billing"], ["docker","search"]],
+    "cameraKeyframes": [
+      [9, 4, 12, 1.0, 0, 0],
+      [6.6, 1.6, 6.5, 4.0, 0, 0],
+      [4.2, 1.2, 6.2, 1.3, 0, 0],
+      [1.6, 1.0, 7.2, -1.8, 0, 0],
+      [-1.4, 1.6, 7.2, -5.0, 0, 0],
+      [-9, 3.4, 13, -2.0, -0.4, 0]
+    ]
+  },
+
+  "tokens": {
+    "nodeColors": { "COOL": "#7fb2cc", "WARM": "#f08a4b", "PALE": "#cdd3d0", "MID": "#9aa6b2", "DOCK": "#4aa3e0" },
+    "accent": "#5fd0e6",
+    "accentOptions": ["#5fd0e6", "#f08a4b", "#a78bfa", "#7ee787"],
+    "text": {
+      "primary": "oklch(0.94 0.006 250)",
+      "secondary": "oklch(0.80 0.008 250)",
+      "muted": "oklch(0.58 0.008 250)",
+      "link": "oklch(0.78 0.12 240)"
+    },
+    "surface": {
+      "card": "oklch(0.155 0.014 256)",
+      "cardHover": "oklch(0.185 0.016 256)",
+      "cardInner": "oklch(0.175 0.014 256)",
+      "hairline": "oklch(0.24 0.012 255)",
+      "chipBorder": "oklch(0.30 0.012 255)"
+    },
+    "skyGradient": "radial-gradient(130% 90% at 78% -8%, oklch(0.21 0.035 250), oklch(0.14 0.016 255) 50%, oklch(0.11 0.012 260))",
+    "aboutVignette": "radial-gradient(70% 55% at 74% 6%, oklch(0.75 0.13 240 / 0.12), transparent 60%), radial-gradient(120% 95% at 50% 100%, oklch(0.1 0.012 260 / 0.72), transparent 55%)",
+    "fonts": { "display": "Space Grotesk", "mono": "JetBrains Mono" },
+    "type": {
+      "h1": "clamp(46px, 5.6vw, 88px) / 0.94, weight 500, tracking -0.038em",
+      "h2": "36px, weight 500, tracking -0.025em",
+      "aboutH2": "clamp(32px, 4.4vw, 58px) / 1.0, weight 500, tracking -0.03em",
+      "body": "16.5–18.5px / 1.6–1.62",
+      "cardBody": "14.8px / 1.62",
+      "kicker": "11–12px mono, tracking 0.14–0.2em, uppercase"
+    }
+  }
+}

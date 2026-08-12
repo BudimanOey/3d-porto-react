@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: oklch(0.12 0.014 258);
+}
+
+body {
+  font-family: 'Space Grotesk', Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: oklch(0.78 0.12 240);
+  text-decoration: none;
+}
+a:hover {
+  color: oklch(0.88 0.1 240);
+}
+
+::selection {
+  background: oklch(0.75 0.13 240);
+  color: oklch(0.12 0.014 258);
+}
+
+section[id] {
+  scroll-margin-top: 65px;
+}

@@ -1,0 +1,47 @@
+.nav-link {
+  color: oklch(0.72 0.008 250);
+  transition: color 160ms ease;
+}
+.nav-link:hover {
+  color: oklch(0.94 0.006 250);
+}
+
+.about-pill {
+  border-color: oklch(0.34 0.02 245);
+  transition: border-color 160ms ease;
+}
+.about-pill:hover {
+  border-color: oklch(0.75 0.13 240);
+}
+
+.cta-primary {
+  background: oklch(0.78 0.12 240);
+  transition: background 160ms ease;
+}
+.cta-primary:hover {
+  background: oklch(0.86 0.1 240);
+}
+
+.cta-secondary {
+  border-color: oklch(0.32 0.014 255);
+  transition: border-color 160ms ease;
+}
+.cta-secondary:hover {
+  border-color: oklch(0.55 0.02 250);
+}
+
+.caption-link {
+  color: oklch(0.62 0.008 250);
+  transition: color 160ms ease;
+}
+.caption-link:hover {
+  color: oklch(0.88 0.1 240);
+}
+
+.work-card {
+  background: oklch(0.155 0.014 256);
+  transition: background 160ms ease;
+}
+.work-card:hover {
+  background: oklch(0.185 0.016 256);
+}
