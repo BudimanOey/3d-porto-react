@@ -5,8 +5,8 @@
     "location": "Jakarta",
     "email": "budimanwijaya387@gmail.com",
     "links": {
-      "github": "https://github.com/YOUR_HANDLE",
-      "linkedin": "https://linkedin.com/in/YOUR_HANDLE",
+      "github": "https://github.com/BudimanOey",
+      "linkedin": "https://linkedin.com/in/budiman-wijaya",
       "resume": "/resume.pdf"
     }
   },
@@ -20,7 +20,7 @@
       "secondaryCta": { "label": "Selected work", "href": "#work" },
       "canvasCaption": "live system · walk through it ↗",
       "proof": [
-        { "v": "6 yrs", "k": "in production" },
+        { "v": "2 yrs", "k": "in production" },
         { "v": "Go · PHP", "k": "primary" },
         { "v": "9", "k": "services owned" }
       ]

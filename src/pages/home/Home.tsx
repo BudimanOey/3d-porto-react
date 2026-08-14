@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { content, tokens, nodeColor } from '../lib/tokens';
-import { mountHero } from '../scenes/heroScene';
+
 import './Home.css';
+import { content, nodeColor, tokens } from '../../lib/tokens';
+import { mountHero } from '../../scenes/heroScene';
+import LoadingScreen from '../../components/LoadingScreen';
 
 const { identity, home } = content;
 const { hero, work, stack, path, contact } = home;
@@ -11,6 +13,7 @@ const mono: React.CSSProperties = { fontFamily: "'JetBrains Mono', monospace" };
 
 export default function Home() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -18,8 +21,24 @@ export default function Home() {
     return () => handle.dispose();
   }, []);
 
+  useEffect(() => {
+    if (!loading) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [loading]);
+
   return (
-    <div style={{ background: tokens.skyGradient, color: tokens.text.primary, fontFamily: "'Space Grotesk', Helvetica, sans-serif", minHeight: '100vh' }}>
+    <>
+      {loading && <LoadingScreen onDone={() => setLoading(false)} />}
+      <div
+        className="home-reveal"
+        style={{
+          background: tokens.skyGradient, color: tokens.text.primary,
+          fontFamily: "'Space Grotesk', Helvetica, sans-serif", minHeight: '100vh',
+          opacity: loading ? 0 : 1,
+        }}
+      >
       <header
         style={{
           position: 'sticky', top: 0, zIndex: 30, display: 'flex', alignItems: 'center',
@@ -220,7 +239,8 @@ export default function Home() {
         <span>© 2026 {identity.name}</span>
         <span>three.js · static · no backend</span>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }
 

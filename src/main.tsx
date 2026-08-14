@@ -2,8 +2,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './index.css';
-import Home from './pages/Home';
-import About from './pages/About';
+import Home from './pages/home/Home';
+import About from './pages/about/About';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

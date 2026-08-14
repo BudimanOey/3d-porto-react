@@ -1,3 +1,13 @@
+.home-reveal {
+  transition: opacity 640ms ease 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-reveal {
+    transition: opacity 240ms ease;
+  }
+}
+
 .nav-link {
   color: oklch(0.72 0.008 250);
   transition: color 160ms ease;

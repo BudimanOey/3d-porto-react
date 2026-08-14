@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { content, tokens, nodeColor } from '../lib/tokens';
-import { mountTrace, type Label, type TraceSceneNode } from '../scenes/traceScene';
 import './About.css';
+import { mountTrace, type Label, type TraceSceneNode } from '../../scenes/traceScene';
+import { content, nodeColor, tokens } from '../../lib/tokens';
 
 const { about } = content;
 
