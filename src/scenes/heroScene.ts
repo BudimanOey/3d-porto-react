@@ -214,16 +214,44 @@ export function mountHero(canvas: HTMLCanvasElement, opts: HeroSceneOptions): He
   let ty = 0;
   let mx = 0;
   let my = 0;
-  const onPointerMove = (e: PointerEvent) => {
+  let dragging = false;
+
+  const applyFromEvent = (e: PointerEvent) => {
     const b = canvas.getBoundingClientRect();
     tx = ((e.clientX - b.left) / b.width - 0.5) * 0.6;
     ty = ((e.clientY - b.top) / b.height - 0.5) * 0.35;
   };
-  const onPointerLeave = () => { tx = 0; ty = 0; };
+  // Mouse rotates the scene on hover. Touch/pen have no hover state, so they
+  // only rotate it while actively dragging, and it springs back on release.
+  const onPointerMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse' && !dragging) return;
+    applyFromEvent(e);
+  };
+  const onPointerDown = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse') return;
+    dragging = true;
+    canvas.setPointerCapture(e.pointerId);
+    applyFromEvent(e);
+  };
+  const onPointerUp = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse') return;
+    dragging = false;
+    canvas.releasePointerCapture(e.pointerId);
+    tx = 0;
+    ty = 0;
+  };
+  const onPointerLeave = () => { if (!dragging) { tx = 0; ty = 0; } };
+  canvas.style.touchAction = 'none';
   canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('pointercancel', onPointerUp);
   canvas.addEventListener('pointerleave', onPointerLeave);
   disposers.push(() => {
     canvas.removeEventListener('pointermove', onPointerMove);
+    canvas.removeEventListener('pointerdown', onPointerDown);
+    canvas.removeEventListener('pointerup', onPointerUp);
+    canvas.removeEventListener('pointercancel', onPointerUp);
     canvas.removeEventListener('pointerleave', onPointerLeave);
   });
 

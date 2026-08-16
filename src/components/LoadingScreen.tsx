@@ -15,7 +15,7 @@ const BOOT_LINES: BootLine[] = [
   { label: 'orders', detail: 'healthy', tint: 'COOL' },
   { label: 'billing', detail: 'healthy', tint: 'WARM' },
   { label: 'search', detail: 'healthy', tint: 'COOL' },
-  { label: 'postgres', detail: 'connected', tint: 'PALE' },
+  { label: 'mysql', detail: 'connected', tint: 'PALE' },
   { label: 'redis', detail: 'connected', tint: 'PALE' },
   { label: 'rabbitmq', detail: 'connected', tint: 'PALE' },
   { label: 'scene', detail: 'mounted', tint: 'DOCK' },

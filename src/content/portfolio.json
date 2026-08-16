@@ -6,81 +6,80 @@
     "email": "budimanwijaya387@gmail.com",
     "links": {
       "github": "https://github.com/BudimanOey",
-      "linkedin": "https://linkedin.com/in/budiman-wijaya",
+      "linkedin": "https://www.linkedin.com/in/budiman-wijaya/",
       "resume": "/resume.pdf"
     }
   },
 
   "home": {
     "hero": {
-      "headline": "I keep the hard parts boring.",
-      "headlineAccentWord": "hard parts",
+      "headline": "I build systems you can actually trace",
+      "headlineAccentWord": "actually trace",
       "sub": "Services in Go and PHP, containerized and behind one gateway. I design the systems, tune the queries, and build the front ends that explain them.",
       "primaryCta": { "label": "Trace a request →", "href": "/about" },
-      "secondaryCta": { "label": "Selected work", "href": "#work" },
+      "secondaryCta": { "label": "What I've shipped", "href": "#work" },
       "canvasCaption": "live system · walk through it ↗",
       "proof": [
-        { "v": "2 yrs", "k": "in production" },
-        { "v": "Go · PHP", "k": "primary" },
-        { "v": "9", "k": "services owned" }
+        { "v": "1.5 yrs", "k": "in production" },
+        { "v": "Go · PHP · Java", "k": "primary" },
+        { "v": "3", "k": "organizations" }
       ]
     },
 
     "work": {
-      "heading": "Selected work",
+      "heading": "What I've shipped",
       "note": "problem · role · impact",
       "items": [
         {
-          "num": "01", "kind": "platform", "tint": "COOL",
-          "title": "Order pipeline rebuild",
-          "body": "Split a PHP monolith's checkout path into Go services behind one gateway, with RabbitMQ absorbing every downstream side effect. Zero-downtime cutover over six weeks.",
+          "num": "01", "kind": "latency", "tint": "COOL",
+          "title": "Haversine over Google API",
+          "body": "An endpoint at Lacak.io called the Google API to get the distance between two points on every request, costing 3-4s. Replaced it with an in-process Haversine calculation, cutting that from seconds to milliseconds and removing the 3rd-party dependency entirely.",
           "metrics": [
-            { "k": "p99 latency", "v": "820ms → 140ms" },
-            { "k": "peak throughput", "v": "4.2k req/s" }
+            { "k": "latency", "v": "seconds → milliseconds" },
+            { "k": "dependency", "v": "3rd-party call removed" }
           ],
-          "tags": ["Go", "PHP", "RabbitMQ", "Postgres"]
+          "tags": ["Java", "Spring Boot", "Haversine"]
         },
         {
-          "num": "02", "kind": "performance", "tint": "WARM",
+          "num": "02", "kind": "search", "tint": "DOCK",
+          "title": "Vector search autocomplete",
+          "body": "Built a Go service that publishes through RabbitMQ to a Python worker, which embeds the data into vectors and indexes them in Qdrant — powering autocomplete-style semantic search instead of exact-match queries.",
+          "metrics": [
+            { "k": "search type", "v": "semantic, vector-based" },
+            { "k": "workflow", "v": "Go → RabbitMQ → Python → Qdrant" }
+          ],
+          "tags": ["Go", "RabbitMQ", "Python", "Qdrant"]
+        },
+        {
+          "num": "03", "kind": "performance", "tint": "WARM",
           "title": "Query plan surgery",
           "body": "Traced a nightly reporting job that locked the primary. Rewrote the access pattern, added covering indexes, moved the read path to a replica with Redis in front.",
           "metrics": [
             { "k": "job runtime", "v": "51m → 3m" },
             { "k": "db CPU at peak", "v": "-64%" }
           ],
-          "tags": ["Postgres", "Redis", "Go"]
-        },
-        {
-          "num": "03", "kind": "developer platform", "tint": "DOCK",
-          "title": "One-command environments",
-          "body": "Containerized nine services into a single Compose stack with seeded fixtures, so a new engineer goes from clone to running system before their first standup.",
-          "metrics": [
-            { "k": "onboarding", "v": "2 days → 25 min" },
-            { "k": "services", "v": "9 containerized" }
-          ],
-          "tags": ["Docker", "Compose", "CI"]
+          "tags": ["MySQL", "Redis", "Go"]
         }
       ]
     },
 
     "stack": {
       "heading": "Stack, honestly rated",
-      "body": "What I reach for daily, what I'm strong in, and what I've shipped with but wouldn't call myself an expert in.",
+      "body": "What I reach for daily, and what I've worked with.",
       "link": { "label": "see it running ↗", "href": "/about" },
       "tiers": [
-        { "label": "daily", "tint": "COOL", "items": ["Go", "PHP", "Postgres", "Docker", "RabbitMQ", "Redis"] },
-        { "label": "strong", "tint": "DOCK", "items": ["Java / Spring Boot", "REST & gRPC", "React", "Next.js", "CI/CD"] },
-        { "label": "shipped with", "tint": "PALE", "items": ["TypeScript", "Kubernetes", "Terraform", "Elasticsearch"] }
+        { "label": "daily", "tint": "COOL", "items": ["Go", "PHP", "MySQL", "Docker", "RabbitMQ", "Redis", "REST"] },
+        { "label": "shipped with", "tint": "PALE", "items": [ "React", "Java / Spring Boot", "TypeScript / JavaScript", "Elasticsearch", "Qdrant", "Python", "CI/CD"] }
       ]
     },
 
     "path": {
       "heading": "Path",
       "items": [
-        { "when": "2023 — now", "tint": "COOL", "title": "Backend Engineer", "org": "current", "body": "Own the order and billing domains end to end: service design, database performance, and the container platform the team develops against." },
-        { "when": "2021 — 2023", "tint": "COOL", "title": "Software Engineer", "org": "previous", "body": "Moved from PHP feature work into Go services, and took over the queueing layer that everything asynchronous runs through." },
-        { "when": "2019 — 2021", "tint": "WARM", "title": "Full-stack Developer", "org": "earlier", "body": "Java / Spring Boot on the back, React on the front — where the habit of building the UI that explains the system started." },
-        { "when": "ongoing", "tint": "PALE", "title": "Front-of-back-end", "org": "side work", "body": "Interactive, WebGL-driven explanations of backend architecture. This site is one of them." }
+        { "when": "Oct 2025 — now", "tint": "COOL", "title": "Backend Developer", "org": "Airpaz.com", "body": "Backend services in Go and PHP, with RabbitMQ handling the async workloads." },
+        { "when": "Mar — Oct 2025", "tint": "COOL", "title": "Backend Developer", "org": "Lacak.io", "body": "Built Spring Boot microservices and REST APIs, tuned queries and caching, and shipped them through Docker and GitHub Actions." },
+        { "when": "2023 — 2025", "tint": "WARM", "title": "Subject Coordinator", "org": "Bina Nusantara University", "body": "Coordinated a university course built around Spring Framework and Spring Boot." },
+        { "when": "2022 — 2023", "tint": "PALE", "title": "Laboratory Assistant", "org": "Bina Nusantara University", "body": "Taught web, database, and Android programming to 600+ students, and built internal tools with Nuxt.js and Django REST Framework — earning the lab's top Research Interest Group award." }
       ]
     },
 
@@ -91,7 +90,7 @@
   },
 
   "about": {
-    "wordmark": "about.me( )",
+    "wordmark": "trace.request( )",
     "backLink": { "label": "← home", "href": "/" },
     "statusPrefix": "GET /request",
     "scrollHint": "scroll to trace",
@@ -100,7 +99,7 @@
       { "kicker": "the edge", "title": "CDN & load balancer.", "body": "TLS terminates, the CDN serves what it can, and the balancer picks a healthy upstream. Nothing dynamic has run yet.", "align": "flex-end" },
       { "kicker": "the gateway", "title": "One door in.", "body": "Authentication, rate limits and routing happen at the gateway before a single service is touched.", "align": "flex-start" },
       { "kicker": "the services", "title": "Go and PHP, doing the work.", "body": "Orders, billing, auth, search — the tier you live in. Stateless, horizontally scaled, boringly reliable.", "align": "center" },
-      { "kicker": "state", "title": "Where truth lives.", "body": "Postgres for records, Redis for speed, RabbitMQ for everything that happens next.", "align": "flex-start" },
+      { "kicker": "state", "title": "Where truth lives.", "body": "MySQL for records, Redis for speed, RabbitMQ for what happens next, and Qdrant for vector search.", "align": "flex-start" },
       { "kicker": "the engineer", "title": "Backend by trade.", "body": "Go · PHP · Java / Spring Boot · React / Next · Docker. I design the systems these diagrams describe — containerize them, and build the pages that explain them.", "align": "center" }
     ],
     "nodes": [
@@ -113,17 +112,18 @@
       { "id": "billing", "label": "Billing",           "tech": "PHP · Docker",         "pos": [-1.8, -0.5, 0.7], "color": "WARM", "stage": 3, "shape": "stack" },
       { "id": "search",  "label": "Search",            "tech": "Go · Docker",          "pos": [-1.8, -1.75, -0.4],"color": "COOL","stage": 3, "shape": "stack" },
       { "id": "docker",  "label": "Container Runtime", "tech": "Docker · Compose",     "pos": [-1.8, -3.35, 0.1],"color": "DOCK", "stage": 3, "shape": "stack" },
-      { "id": "pg",      "label": "Postgres",          "tech": "records",              "pos": [-5, 1.8, 0.4],    "color": "PALE", "stage": 4, "shape": "drum" },
+      { "id": "pg",      "label": "MySQL",          "tech": "records",              "pos": [-5, 1.8, 0.4],    "color": "PALE", "stage": 4, "shape": "drum" },
       { "id": "redis",   "label": "Redis",             "tech": "cache",                "pos": [-5, 0.4, -0.5],   "color": "PALE", "stage": 4, "shape": "drum" },
       { "id": "rmq",     "label": "RabbitMQ",          "tech": "queue",                "pos": [-5, -1.0, 0.5],   "color": "PALE", "stage": 4, "shape": "drum" },
-      { "id": "s3",      "label": "Object Store",      "tech": "S3",                   "pos": [-5, -2.3, -0.3],  "color": "PALE", "stage": 4, "shape": "drum" }
+      { "id": "s3",      "label": "Object Store",      "tech": "S3",                   "pos": [-5, -2.3, -0.3],  "color": "PALE", "stage": 4, "shape": "drum" },
+      { "id": "qdrant",  "label": "Qdrant",            "tech": "vector store",         "pos": [-5, -3.6, 0.4],   "color": "PALE", "stage": 4, "shape": "drum" }
     ],
     "requestEdges": [
       ["client","cdn"], ["client","lb"], ["cdn","gw"], ["lb","gw"],
       ["gw","auth"], ["gw","orders"], ["gw","billing"], ["gw","search"],
       ["orders","pg"], ["orders","redis"], ["orders","rmq"],
       ["billing","pg"], ["billing","s3"], ["auth","redis"],
-      ["search","rmq"], ["search","pg"]
+      ["search","rmq"], ["search","pg"], ["search","qdrant"]
     ],
     "platformEdges": [["docker","auth"], ["docker","orders"], ["docker","billing"], ["docker","search"]],
     "cameraKeyframes": [
