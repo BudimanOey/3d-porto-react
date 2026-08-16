@@ -16,7 +16,7 @@
       "headline": "I build systems you can actually trace",
       "headlineAccentWord": "actually trace",
       "sub": "Services in Go and PHP, containerized and behind one gateway. I design the systems, tune the queries, and build the front ends that explain them.",
-      "primaryCta": { "label": "Trace a request →", "href": "/about" },
+      "primaryCta": { "label": "Trace a request →", "href": "/trace-request" },
       "secondaryCta": { "label": "What I've shipped", "href": "#work" },
       "canvasCaption": "live system · walk through it ↗",
       "proof": [
@@ -66,7 +66,7 @@
     "stack": {
       "heading": "Stack, honestly rated",
       "body": "What I reach for daily, and what I've worked with.",
-      "link": { "label": "see it running ↗", "href": "/about" },
+      "link": { "label": "see it running ↗", "href": "/trace-request" },
       "tiers": [
         { "label": "daily", "tint": "COOL", "items": ["Go", "PHP", "MySQL", "Docker", "RabbitMQ", "Redis", "REST"] },
         { "label": "shipped with", "tint": "PALE", "items": [ "React", "Java / Spring Boot", "TypeScript / JavaScript", "Elasticsearch", "Qdrant", "Python", "CI/CD"] }
@@ -89,7 +89,7 @@
     }
   },
 
-  "about": {
+  "traceRequest": {
     "wordmark": "trace.request( )",
     "backLink": { "label": "← home", "href": "/" },
     "statusPrefix": "GET /request",
@@ -154,12 +154,12 @@
       "chipBorder": "oklch(0.30 0.012 255)"
     },
     "skyGradient": "radial-gradient(130% 90% at 78% -8%, oklch(0.21 0.035 250), oklch(0.14 0.016 255) 50%, oklch(0.11 0.012 260))",
-    "aboutVignette": "radial-gradient(70% 55% at 74% 6%, oklch(0.75 0.13 240 / 0.12), transparent 60%), radial-gradient(120% 95% at 50% 100%, oklch(0.1 0.012 260 / 0.72), transparent 55%)",
+    "traceRequestVignette": "radial-gradient(70% 55% at 74% 6%, oklch(0.75 0.13 240 / 0.12), transparent 60%), radial-gradient(120% 95% at 50% 100%, oklch(0.1 0.012 260 / 0.72), transparent 55%)",
     "fonts": { "display": "Space Grotesk", "mono": "JetBrains Mono" },
     "type": {
       "h1": "clamp(46px, 5.6vw, 88px) / 0.94, weight 500, tracking -0.038em",
       "h2": "36px, weight 500, tracking -0.025em",
-      "aboutH2": "clamp(32px, 4.4vw, 58px) / 1.0, weight 500, tracking -0.03em",
+      "traceRequestH2": "clamp(32px, 4.4vw, 58px) / 1.0, weight 500, tracking -0.03em",
       "body": "16.5–18.5px / 1.6–1.62",
       "cardBody": "14.8px / 1.62",
       "kicker": "11–12px mono, tracking 0.14–0.2em, uppercase"

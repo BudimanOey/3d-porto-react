@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import './About.css';
+import './TraceRequest.css';
 import { mountTrace, type Label, type TraceSceneNode } from '../../scenes/traceScene';
 import { content, nodeColor, tokens } from '../../lib/tokens';
 
-const { about } = content;
+const { traceRequest } = content;
 
-const traceNodes: TraceSceneNode[] = about.nodes.map((n) => ({
+const traceNodes: TraceSceneNode[] = traceRequest.nodes.map((n) => ({
   id: n.id,
   label: n.label,
   tech: n.tech,
@@ -18,7 +18,7 @@ const traceNodes: TraceSceneNode[] = about.nodes.map((n) => ({
 
 const mono: React.CSSProperties = { fontFamily: "'JetBrains Mono', monospace" };
 
-export default function About() {
+export default function TraceRequest() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
@@ -32,9 +32,9 @@ export default function About() {
       density: 150,
       platformColor: nodeColor('DOCK'),
       nodes: traceNodes,
-      requestEdges: about.requestEdges,
-      platformEdges: about.platformEdges,
-      cameraKeyframes: about.cameraKeyframes,
+      requestEdges: traceRequest.requestEdges,
+      platformEdges: traceRequest.platformEdges,
+      cameraKeyframes: traceRequest.cameraKeyframes,
     });
     handle.onLabels(setLabels);
 
@@ -60,7 +60,7 @@ export default function About() {
     };
   }, []);
 
-  const stageCount = about.stages.length;
+  const stageCount = traceRequest.stages.length;
   const f = progress * (stageCount - 1);
   const pct = Math.round(progress * 100);
   const hintOpacity = progress < 0.03 ? 1 : 0;
@@ -75,7 +75,7 @@ export default function About() {
     >
       <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden' }}>
         <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
-        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: tokens.aboutVignette }} />
+        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: tokens.traceRequestVignette }} />
 
         <div
           style={{
@@ -84,8 +84,8 @@ export default function About() {
             textTransform: 'uppercase', color: 'oklch(0.72 0.008 250)',
           }}
         >
-          <span>{renderWordmark(about.wordmark, tokens.accent)}</span>
-          <Link to={about.backLink.href} style={{ pointerEvents: 'auto' }}>{about.backLink.label}</Link>
+          <span>{renderWordmark(traceRequest.wordmark, tokens.accent)}</span>
+          <Link to={traceRequest.backLink.href} style={{ pointerEvents: 'auto' }}>{traceRequest.backLink.label}</Link>
         </div>
 
         {labels.map((l) => (
@@ -110,7 +110,7 @@ export default function About() {
           </div>
         ))}
 
-        {about.stages.map((s, i) => {
+        {traceRequest.stages.map((s, i) => {
           const d = Math.abs(f - i);
           const opacity = Math.max(0, 1 - d * 1.7);
           const shift = (f - i) * 26;
@@ -138,7 +138,7 @@ export default function About() {
         })}
 
         <div style={{ position: 'absolute', right: 30, top: '50%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center' }}>
-          {about.stages.map((s, i) => {
+          {traceRequest.stages.map((s, i) => {
             const d = Math.abs(f - i);
             const on = d < 0.5 ? 1 : 0.22;
             const scale = d < 0.5 ? 1.5 : 1;
@@ -155,7 +155,7 @@ export default function About() {
         </div>
 
         <div style={{ position: 'absolute', left: 28, bottom: 26, ...mono, fontSize: 11, letterSpacing: '0.1em', color: tokens.text.muted }}>
-          {about.statusPrefix} · {pct}%
+          {traceRequest.statusPrefix} · {pct}%
         </div>
 
         <div
@@ -165,7 +165,7 @@ export default function About() {
             ...mono, fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: tokens.text.muted,
           }}
         >
-          <span>{about.scrollHint}</span>
+          <span>{traceRequest.scrollHint}</span>
           <span className="scroll-hint-arrow" style={{ animation: 'bob 1.6s ease-in-out infinite' }}>↓</span>
         </div>
       </div>

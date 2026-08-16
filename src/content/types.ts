@@ -108,7 +108,7 @@ export interface Stage {
 
 export type Edge = [string, string];
 
-export interface AboutContent {
+export interface TraceRequestContent {
   wordmark: string;
   backLink: { label: string; href: string };
   statusPrefix: string;
@@ -133,7 +133,7 @@ export interface Tokens {
     chipBorder: string;
   };
   skyGradient: string;
-  aboutVignette: string;
+  traceRequestVignette: string;
   fonts: { display: string; mono: string };
   type: Record<string, string>;
 }
@@ -141,6 +141,6 @@ export interface Tokens {
 export interface PortfolioContent {
   identity: Identity;
   home: HomeContent;
-  about: AboutContent;
+  traceRequest: TraceRequestContent;
   tokens: Tokens;
 }

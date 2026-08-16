@@ -98,8 +98,8 @@ export default function Home() {
               path
             </a>
             <Link
-              to="/about"
-              className="about-pill"
+              to="/trace-request"
+              className="trace-request-pill"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -257,7 +257,7 @@ export default function Home() {
               style={{ display: "block", width: "100%", height: "100%" }}
             />
             <Link
-              to="/about"
+              to="/trace-request"
               className="caption-link"
               style={{
                 position: "absolute",

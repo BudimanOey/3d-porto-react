@@ -16,11 +16,11 @@
   color: oklch(0.94 0.006 250);
 }
 
-.about-pill {
+.trace-request-pill {
   border-color: oklch(0.34 0.02 245);
   transition: border-color 160ms ease;
 }
-.about-pill:hover {
+.trace-request-pill:hover {
   border-color: oklch(0.75 0.13 240);
 }
 

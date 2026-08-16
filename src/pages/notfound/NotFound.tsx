@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import './NotFound.css';
 import { content, nodeColor, tokens } from '../../lib/tokens';
 
-const { about, identity } = content;
+const { traceRequest, identity } = content;
 
 const mono: React.CSSProperties = { fontFamily: "'JetBrains Mono', monospace" };
 
@@ -37,7 +37,7 @@ export default function NotFound() {
           textTransform: 'uppercase', color: 'oklch(0.72 0.008 250)',
         }}
       >
-        <span>{renderWordmark(about.wordmark, tokens.accent)}</span>
+        <span>{renderWordmark(traceRequest.wordmark, tokens.accent)}</span>
         <Link to="/">← home</Link>
       </div>
 
