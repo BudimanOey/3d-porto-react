@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages has no server-side rewrites, so any deep link (e.g.
+      // /portfolio/about) or genuinely unknown path lands here. Encode the
+      // requested path into a query string and hand off to index.html —
+      // main.tsx restores it, and react-router (including its catch-all
+      // NotFound route) takes it from there.
+      var basePath = '/portfolio';
+      var path = location.pathname.slice(basePath.length) || '/';
+      location.replace(
+        basePath + '/?redirect=' + encodeURIComponent(path + location.search + location.hash)
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
